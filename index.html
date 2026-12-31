@@ -110,6 +110,7 @@ body.rush #pPrev,body.rush #pRetry,body.rush #pNext{display:none}body.rush #pExi
 .ach{display:flex;gap:10px;align-items:center;background:var(--panel2);border-radius:8px;padding:7px 10px}
 .ach b{display:block}.ach small{color:var(--dim)}.ach i{font-style:normal;font-size:20px;width:24px;text-align:center}
 .ach.locked{opacity:.45}
+#openStats{width:100%;border-collapse:collapse;font-size:14px;text-align:center}#openStats td{padding:3px}#openStats td:first-child{text-align:left}
 #record{width:100%;border-collapse:collapse;font-size:14px;text-align:center}#record td{padding:3px}#record td:first-child{text-align:left}
 #achList{display:flex;flex-direction:column;gap:6px}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.home .trio button{font-size:14px;padding:11px 4px}
@@ -161,6 +162,71 @@ body.rush #pPrev,body.rush #pRetry,body.rush #pNext{display:none}body.rush #pExi
 #replay{grid-template-columns:repeat(6,1fr)}#replay button{padding-left:2px;padding-right:2px}
 #moments{display:flex;flex-direction:column;gap:5px;margin-top:8px;max-height:190px;overflow:auto}
 #moments button{display:flex;align-items:center;gap:4px;text-align:left;padding:5px 8px;font-size:13px}
+#onGo{white-space:nowrap;flex:none}
+#onList{display:flex;flex-direction:column;gap:6px;max-height:40vh;overflow:auto;flex:none}
+/* ---------- glass look ---------- */
+:root{--panel:rgba(255,255,255,.065);--panel2:rgba(255,255,255,.1);--line:rgba(255,255,255,.13);--dim:#aab1c6;--gold:#f0c46a;
+--glass:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.045) 60%);
+--shine:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(255,255,255,.04);
+--frost:blur(26px) saturate(180%);
+--sky:radial-gradient(70% 45% at 8% 4%,rgba(96,110,255,.42),transparent 70%),radial-gradient(65% 40% at 100% 28%,rgba(46,190,196,.28),transparent 70%),radial-gradient(80% 45% at 12% 78%,rgba(176,82,214,.28),transparent 70%),radial-gradient(70% 40% at 92% 100%,rgba(232,158,70,.3),transparent 70%),#0d0f18}
+body{background:var(--sky) fixed;font-family:-apple-system,BlinkMacSystemFont,system-ui,"SF Pro Text","Segoe UI",Roboto,sans-serif}
+#menu{background:var(--sky)}
+select option{background:#222639;color:var(--text)}
+.modal h2,h1,.brand{font-family:inherit;letter-spacing:-.3px}
+.card,.player,#note{background:var(--glass);border-color:var(--line);border-radius:18px;box-shadow:var(--shine),0 10px 30px #0004}
+.player.active{border-color:var(--gold);box-shadow:var(--shine),0 0 0 1px var(--gold),0 0 22px rgba(240,196,106,.25)}
+.clock{border-radius:11px}
+button,select,input,textarea{border-radius:13px}
+button,select{background:var(--glass);box-shadow:var(--shine);transition:transform .16s cubic-bezier(.3,1.6,.5,1),background .2s,border-color .2s}
+input,textarea{background:rgba(0,0,0,.26)}
+input:focus,textarea:focus,select:focus-visible{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(240,196,106,.22)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:active:not(:disabled),.app button.tile:active{transform:scale(.96)}
+button.primary{background:linear-gradient(180deg,#ffd98a,#e3ae47);border-color:rgba(255,255,255,.35);color:#241a05;box-shadow:inset 0 1px 0 #fff8,0 8px 22px rgba(227,174,71,.3)}
+button.on,.app button.bot.on{background:linear-gradient(160deg,rgba(240,196,106,.34),rgba(240,196,106,.14));border-color:rgba(240,196,106,.8)}
+/* pop-ups: frosted sheets. Only the sheet is blurred, so it can see what is behind it */
+.overlay{background:rgba(6,8,16,.46)}
+.modal{background:linear-gradient(165deg,rgba(66,72,104,.74),rgba(28,31,48,.8));-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost);border-radius:30px;box-shadow:var(--shine),0 30px 80px #0009}
+.stats div,.game,.ach{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+#toast{background:rgba(52,58,84,.78);-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost);border-color:var(--line);border-radius:22px;box-shadow:var(--shine),0 12px 30px #0007;bottom:100px}
+/* iOS-style switches */
+.check{padding:3px 0;gap:12px}
+.check input{-webkit-appearance:none;appearance:none;flex:none;width:50px;height:30px;border-radius:30px;background:rgba(255,255,255,.16);position:relative;cursor:pointer;transition:background .2s;padding:0;border:0}
+.check input:after{content:"";position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0006;transition:transform .22s cubic-bezier(.3,1.4,.5,1)}
+.check input:checked{background:#34c759}
+.check input:checked:after{transform:translateX(20px)}
+/* home screen */
+.app{position:relative}
+.pages{padding:18px 16px 104px}
+.page{gap:13px}
+.app button.tile,.app button.bot,.app button.recent{background:var(--glass);border-color:var(--line);border-radius:22px;box-shadow:var(--shine),0 10px 26px #0004}
+.app button.tile:hover{border-color:rgba(255,255,255,.34)}
+.app button.tile.big{background:linear-gradient(135deg,rgba(240,196,106,.32),rgba(255,255,255,.06) 62%)}
+.tile canvas{border-radius:13px;box-shadow:0 6px 16px #0006}
+.cards .tile{flex-direction:column;justify-content:flex-start;align-items:flex-start!important;gap:10px!important;padding:14px!important}
+.cards .tile canvas{width:62px;height:62px}
+#greet{font-size:23px;letter-spacing:-.4px}
+.hello canvas{filter:drop-shadow(0 4px 10px #0007)}
+.pill{background:var(--glass);box-shadow:var(--shine);border-radius:30px;padding:6px 14px}
+.chips button{border-radius:30px;padding:10px 8px}
+.app button.cta{border-radius:18px}
+.page h2{margin:8px 4px 0}
+.tabs{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;max-width:520px;margin:0 auto;padding:6px;gap:4px;border:1px solid var(--line);border-radius:34px;background:linear-gradient(180deg,rgba(74,80,112,.56),rgba(34,38,58,.62));-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost);box-shadow:var(--shine),0 16px 40px #0008}
+.tabs button{box-shadow:none;border-radius:28px;padding:7px 4px}
+.tabs button.on{background:rgba(255,255,255,.14);box-shadow:var(--shine)}
+#startRow{background:none}
+/* older web views, and the "Glass blur" switch turned off */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.modal,.tabs,#toast{background:#262a3f}}
+body.solid .modal,body.solid .tabs,body.solid #toast{-webkit-backdrop-filter:none;backdrop-filter:none;background:#262a3f}
+@media(min-width:821px){
+.pages{padding:28px}
+.tabs{position:static;margin:14px;width:200px;max-width:none;border-radius:28px;padding:18px 10px}
+.tabs button{border-radius:18px;padding:12px}
+}
+.cards .tile:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;align-items:center!important}
+#settings .modal{gap:9px;padding:18px}#settings .check{padding:1px 0}
+@media(max-height:520px) and (max-width:820px){.tabs button{flex-direction:row;justify-content:center;gap:8px}.pages{padding-bottom:84px}}
 </style>
 </head>
 <body>
@@ -201,15 +267,17 @@ body.rush #pPrev,body.rush #pRetry,body.rush #pNext{display:none}body.rush #pExi
         <button class="primary cta" id="mContinue">Continue game</button>
         <button class="tile big" id="mBot"><canvas id="hero" width="240" height="240"></canvas><span><b>Play vs computer</b><small>Five opponents, from beginner to expert</small></span></button>
         <div class="chips" id="quick"><button data-tc="180|2">⚡ 3 + 2</button><button data-tc="600|5">⏱ 10 + 5</button><button data-tc="0|0">∞ No clock</button></div>
+        <button class="tile" id="mImport"><canvas id="importArt" width="144" height="144"></canvas><span><b>Import from Chess.com or Lichess</b><small>Type a username and analyse your games</small></span></button>
         <div class="cards">
           <button class="tile" id="mDaily"><canvas id="dailyArt" width="144" height="144"></canvas><span><b>Daily puzzle</b><small id="dailyInfo"></small></span></button>
           <button class="tile" id="mPuzzle"><canvas id="puzzleArt" width="144" height="144"></canvas><span><b>Puzzles</b><small id="puzzleInfo"></small></span></button>
           <button class="tile" id="mRush"><canvas id="rushArt" width="144" height="144"></canvas><span><b>Puzzle Rush</b><small id="rushInfo"></small></span></button>
           <button class="tile" id="mFriend"><canvas id="friendArt" width="144" height="144"></canvas><span><b>Two players</b><small>Share one screen</small></span></button>
           <button class="tile" id="mOpen"><canvas id="openArt" width="144" height="144"></canvas><span><b>Openings</b><small id="openInfo"></small></span></button>
-          <button class="tile" id="mImport"><canvas id="importArt" width="144" height="144"></canvas><span><b>Import a game</b><small>Paste PGN and analyse it</small></span></button>
         </div>
+        <button class="tile" id="mDrill"><canvas id="drillArt" width="144" height="144"></canvas><span><b>Learn from your mistakes</b><small id="drillInfo"></small></span></button>
         <h2>Recent games</h2><div id="recent" style="display:contents"></div>
+        <small class="muted">Version 2.4</small>
       </div>
       <div class="page" id="pagePlay">
         <h2>Choose your opponent</h2><div id="bots" style="display:contents"></div>
@@ -261,6 +329,7 @@ body.rush #pPrev,body.rush #pRetry,body.rush #pNext{display:none}body.rush #pExi
       <div class="row"><input id="pname" maxlength="20" autocomplete="off" placeholder="Enter your name"><button class="primary" id="bCreate">Create</button><button type="button" id="bRename">Rename</button></div></form>
     <div id="profBody" style="display:contents">
       <div class="stats" id="stats"></div>
+      <button id="bProfImport">Import from Chess.com or Lichess</button>
       <div class="field"><label>Game history</label><div id="games"></div></div>
       <div class="seg"><button id="bStats">Statistics &amp; achievements</button><button id="bCloseProfile">Close</button></div>
     </div>
@@ -275,26 +344,62 @@ body.rush #pPrev,body.rush #pRetry,body.rush #pNext{display:none}body.rush #pExi
     <label class="check" id="buzzRow">Vibrate on moves<input type="checkbox" id="sBuzz"></label>
     <label class="check">Bot chat<input type="checkbox" id="sChat"></label>
     <label class="check">Two players: flip board each turn<input type="checkbox" id="sTurn"></label>
+    <label class="check">Glass blur (turn off if the game feels slow)<input type="checkbox" id="sGlass"></label>
     <label class="check">Sound<input type="checkbox" id="sSound"></label>
     <label class="check">Show legal moves<input type="checkbox" id="sDots"></label>
     <label class="check">Capture effects and screen shake<input type="checkbox" id="sFx"></label>
     <label class="check">Always promote to a queen<input type="checkbox" id="sQueen"></label>
     <div class="seg"><button id="bBackup">Back up data</button><button id="bRestore">Restore data</button></div>
+    <div class="seg"><button id="bSaveFile">Save backup file</button><button id="bOpenFile">Open backup file</button></div>
+    <input type="file" id="fileIn" accept=".json,application/json,text/plain" hidden>
+    <div class="seg"><button id="bReport">Copy error report</button></div>
+    <p class="muted">Gambit Chess version 2.4</p>
     <button class="primary" id="bCloseSettings">Done</button>
   </div>
 </div>
 <div class="overlay" id="stat"><div class="modal">
   <h2>Statistics</h2><table id="record"></table><p class="muted" id="facts"></p>
+  <div class="field"><label>Your openings (bot and online games)</label><table id="openStats"></table></div>
   <div class="field"><label>Achievements</label><div id="achList"></div></div>
   <button class="primary" id="bCloseStats">Done</button></div></div>
 <div class="overlay" id="openings"><div class="modal">
   <h2>Opening trainer</h2><p class="muted">Play the book moves. New lines show an arrow; learned lines are from memory.</p>
   <div class="seg" id="openSide"><button data-v="0" class="on">As White</button><button data-v="1">As Black</button></div>
   <div id="openList"></div><button id="bCloseOpen">Close</button></div></div>
+<div class="overlay" id="online"><div class="modal">
+  <h2>Import games</h2>
+  <div class="seg" id="onSite"><button data-v="chesscom" class="on">Chess.com</button><button data-v="lichess">Lichess</button></div>
+  <form class="row" id="onForm"><input id="onUser" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Username" aria-label="Username"><button class="primary" id="onGo">Get games</button></form>
+  <p class="muted" id="onStatus" role="status"></p><div id="onList"></div>
+  <button id="onAll">Save all to history</button>
+  <div class="seg"><button id="bPaste">Paste PGN instead</button><button id="onClose">Close</button></div></div></div>
 <div class="overlay" id="textbox"><div class="modal"><h2 id="tTitle"></h2><textarea id="tArea" spellcheck="false"></textarea><p class="muted" id="tError"></p>
   <div class="seg"><button class="primary" id="tOk"></button><button id="tCancel">Close</button></div></div></div>
 <div id="toast" role="status"></div>
 
+<script>
+// Keeps the last few errors for "Copy error report". Written in old JavaScript on purpose.
+(function(){
+  var KEY="gambit.errors";
+  function read(){try{return JSON.parse(localStorage.getItem(KEY))||[];}catch(e){return [];}}
+  var list=read();
+  function add(msg){
+    var line=new Date().toISOString()+" "+String(msg).slice(0,600);
+    list.push(line);if(list.length>8)list.shift();
+    try{localStorage.setItem(KEY,JSON.stringify(list));}catch(e){}
+  }
+  window.errorLog={add:add,text:function(){return list.join("\n")||"No page errors recorded.";}};
+  window.addEventListener("error",function(e){
+    add(e.message+" (line "+e.lineno+")");
+    if(window.gameReady)return;
+    var d=document.createElement("div");
+    d.style.cssText="position:fixed;left:0;right:0;top:0;bottom:0;z-index:999;background:#12141a;color:#fff;padding:32px;font:17px sans-serif";
+    d.textContent="The game could not start. On Android, update \"Android System WebView\" in the Play Store and open it again. Details: "+e.message;
+    document.body.appendChild(d);
+  });
+  window.addEventListener("unhandledrejection",function(e){add("Promise: "+(e.reason&&e.reason.stack||e.reason));});
+})();
+</script>
 <script>
 "use strict";
 /* ===================== ENGINE (shared by page and worker) ===================== */
@@ -852,7 +957,7 @@ const canvas=$("board"), ctx=canvas.getContext("2d");
 const BOTS=["Friend","Pip","Marlo","Vera","Orsk","Athena"];
 
 let pos=new Pos(), history=[], sans=[], legal=[], level=3, human=0, flipped=false, over=null;
-let cfg={theme:"walnut",sound:true,dots:true,fx:true,queen:false,pre:true,buzz:true,chat:true,turn:false};
+let cfg={theme:"walnut",sound:true,dots:true,fx:true,queen:false,pre:true,buzz:true,chat:true,turn:false,glass:true};
 const APP=window.AndroidApp||null;   // present only inside the Android app
 let pre=null, clockLog=[], saying=null, sayTimer=0;
 let sel=-1, hint=0, drag=null, cursor=-1, gameId=0, thinking=false, pendingPromo=false;
@@ -861,11 +966,16 @@ let sprites=[], flying=[], particles=[], shake=0, hover=-1;
 let size=640, dpr=1, margin=22, cell=74, boardLayer=null, pieceCache={};
 
 /* ---------- bot worker ---------- */
+const workerURLs={};
+function blobWorker(kind,src){
+  workerURLs[kind]=workerURLs[kind]||URL.createObjectURL(new Blob([src],{type:"text/javascript"}));
+  return new Worker(workerURLs[kind]);
+}
 let worker=null;
 function newWorker(){
   try{
     const src=ChessCore.toString()+";const C=ChessCore();onmessage=e=>{const d=e.data;postMessage({id:d.id,move:C.think(d.moves,d.level,d.time)});};";
-    worker=new Worker(URL.createObjectURL(new Blob([src],{type:"text/javascript"})));
+    worker=blobWorker("play",src);
   }catch(e){worker=null;}
 }
 let job=0,jobCb=null;
@@ -876,7 +986,7 @@ function ask(lv,time,cb){
   if(!worker)newWorker();
   if(!worker)return local();
   worker.onmessage=e=>{if(e.data.id===job)jobCb(e.data.move);};
-  worker.onerror=e=>{e.preventDefault();worker=null;newWorker=()=>{};local();};
+  worker.onerror=e=>{e.preventDefault();errorLog.add("Bot worker: "+e.message);worker=null;newWorker=()=>{};local();};
   worker.postMessage(data);
 }
 function cancelBot(){job++;thinking=false;if(worker){worker.terminate();worker=null;}}
@@ -1127,6 +1237,7 @@ function draw(now){
 
 /* ---------- panels ---------- */
 function fmt(t){if(!timed)return"∞";t=Math.max(0,t);if(t<20)return t.toFixed(1);const s=Math.ceil(t);return (s/60|0)+":"+String(s%60).padStart(2,"0");}
+const playerName=col=>{const g=review&&review.g.imported;const parts=g?g.split(" vs "):null;return parts&&parts.length===2?parts[col]:null;};
 function panel(el,col){
   const vs=level>0, isBot=vs&&col!==human;
   el.innerHTML="";
@@ -1134,7 +1245,7 @@ function panel(el,col){
   if(isBot)paintAvatar(av,level);else paintAvatar(av,0,vs?(owner?[...owner.name][0].toUpperCase():"♞"):(col?"B":"W"));
   const who=document.createElement("div");who.className="who";
   const nm=document.createElement("div");nm.className="name";
-  nm.textContent=(isBot?BOTS[level]:vs?(owner?owner.name:"You"):(col?"Black":"White"))+(isBot&&thinking?" · thinking…":"");
+  nm.textContent=(isBot?BOTS[level]:vs?(owner?owner.name:"You"):(playerName(col)||(col?"Black":"White")))+(isBot&&thinking?" · thinking…":"");
   const cap=document.createElement("div");cap.className="captured";
   // pieces this player has captured
   const taken=[];let diff=0;
@@ -1176,7 +1287,7 @@ function refresh(){
 }
 
 /* ---------- game flow ---------- */
-const paused=()=>document.hidden||!!document.querySelector("#menu.show,#setup.show,#profile.show,#settings.show,#textbox.show,#stat.show,#openings.show");
+const paused=()=>document.hidden||!!document.querySelector("#menu.show,#setup.show,#profile.show,#settings.show,#textbox.show,#stat.show,#openings.show,#online.show");
 const myTurn=()=>!over&&!pendingPromo&&(level===0||pos.side===human);
 function newGame(){
   cancelBot();gameId++;
@@ -1385,7 +1496,7 @@ $("bHint").onclick=()=>{
 };
 $("bPgn").onclick=()=>{
   const who=review?me():owner, list=review?review.g.sans:sans, end=review?review.g:over;
-  const nm=c=>!level?(c?"Black":"White"):c===human?(who?who.name.replace(/["\\]/g,""):"You"):BOTS[level];
+  const nm=c=>!level?(playerName(c)||(c?"Black":"White")).replace(/["\\]/g,""):c===human?(who?who.name.replace(/["\\]/g,""):"You"):BOTS[level];
   const res=!end||end.winner===null?"*":end.winner<0?"1/2-1/2":end.winner===0?"1-0":"0-1";
   const day=new Date((review?review.g:rec||{}).date||Date.now()),pad=n=>String(n).padStart(2,"0");
   const text=`[Event "Gambit Chess"]\n[Date "${day.getFullYear()}.${pad(day.getMonth()+1)}.${pad(day.getDate())}"]\n[White "${nm(0)}"]\n[Black "${nm(1)}"]\n[Result "${res}"]\n\n`+list.map((s,i)=>(i&1?"":(i/2+1)+". ")+s).join(" ")+" "+res;
@@ -1397,7 +1508,21 @@ $("bPgn").onclick=()=>{
 /* ---------- profiles & game history (kept in this browser / app) ---------- */
 const KEY="gambit.profiles.v1";
 let db={current:null,profiles:[]}, storageOk=true;
-try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.profiles))db=d;}catch(e){storageOk=false;}
+try{
+  const raw=localStorage.getItem(KEY),d=JSON.parse(raw);
+  if(d&&Array.isArray(d.profiles)){
+    db=d;
+    let damaged=false;
+    const usable=g=>!!g&&Array.isArray(g.moves)&&Array.isArray(g.sans)&&g.sans.length===g.moves.length;
+    db.profiles=db.profiles.filter(p=>{const ok=!!p&&typeof p.name==="string"&&Array.isArray(p.games);damaged=damaged||!ok;return ok;});
+    for(const p of db.profiles){const n=p.games.length;p.games=p.games.filter(usable);damaged=damaged||n!==p.games.length;}
+    if(damaged)localStorage.setItem(KEY+".damaged",raw);   // keep the original before anything overwrites it
+  }else if(raw)localStorage.setItem(KEY+".damaged",raw);
+}catch(e){
+  storageOk=false;
+  errorLog.add("Saved data could not be read: "+e.message);
+  try{const raw=localStorage.getItem(KEY);if(raw)localStorage.setItem(KEY+".damaged",raw);}catch(x){}
+}
 function save(){
   const write=()=>{try{localStorage.setItem(KEY,JSON.stringify(db));return true;}catch(e){return false;}};
   storageOk=write();
@@ -1423,7 +1548,7 @@ function record(){
 function outcome(g){
   if(g.winner===null)return["Unfinished",""];
   if(g.winner<0)return["Draw",""];
-  if(!g.level)return[(g.winner?"Black":"White")+" won",""];
+  if(!g.level&&!g.mine)return[(g.winner?"Black":"White")+" won",""];
   return g.winner===g.human?["Won","win"]:["Lost","loss"];
 }
 function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
@@ -1440,7 +1565,7 @@ function renderProfile(){
   if(!has)return;
   const bot=p.games.filter(g=>g.level&&g.winner!==null&&!g.from&&!g.retry),n=c=>bot.filter(g=>outcome(g)[0]===c).length;
   const st=$("stats");st.innerHTML="";
-  for(const [label,v] of [["Games",p.games.length],["Won",n("Won")],["Lost",n("Lost")],["Drawn",n("Draw")],["Rating",rating(bot)]]){const d=el("div");d.append(el("b",v),label);st.appendChild(d);}
+  for(const [label,v] of [["Games",p.games.filter(g=>!g.imported).length],["Won",n("Won")],["Lost",n("Lost")],["Drawn",n("Draw")],["Rating",rating(bot)]]){const d=el("div");d.append(el("b",v),label);st.appendChild(d);}
   const list=$("games");list.innerHTML="";
   if(!p.games.length)list.appendChild(el("p","No games yet. Play one and it will appear here.","muted"));
   for(const g of p.games.slice().reverse()){
@@ -1489,8 +1614,9 @@ function startReview(g){
   if(!g.moves.length)return;
   if(!review)record();
   cancelBot();gameId++;stopAnalysis();endPuzzle();owner=me()||null;
+  const ownSide=g.mine&&g.human===1;
   document.body.classList.add("review");
-  review={g,ply:0,a:(g.analysis||[]).slice()};level=g.level;human=g.human;flipped=human===1&&level>0;timed=false;drag=null;hint=0;sel=-1;pendingPromo=false;
+  review={g,ply:0,a:(g.analysis||[]).slice()};level=g.level;human=g.human;flipped=(human===1&&level>0)||ownSide;timed=false;drag=null;hint=0;sel=-1;pendingPromo=false;
   document.querySelectorAll(".overlay").forEach(o=>o.classList.remove("show"));
   $("replay").classList.add("show");buildBoard();seek(0);analyseNext();
 }
@@ -1505,7 +1631,7 @@ function seek(ply){
   over={title:"Replay",text:"move "+ply+" of "+g.moves.length+(ply===g.moves.length?" · "+outcome(g)[0]:""),winner:g.winner===null?null:g.winner};
   refresh();
 }
-function endReview(){stopAuto();stopAnalysis();review=null;document.body.classList.remove("review");$("replay").classList.remove("show");}
+function endReview(){stopAuto();stopAnalysis();if(review&&review.a.length)save();review=null;document.body.classList.remove("review");$("replay").classList.remove("show");}
 $("rStart").onclick=()=>seek(0);$("rPrev").onclick=()=>seek(review.ply-1);
 $("rNext").onclick=()=>seek(review.ply+1);$("rEnd").onclick=()=>seek(review.g.moves.length);
 $("rExit").onclick=()=>{endReview();resetBoard();openMenu();openProfile();};
@@ -1573,7 +1699,7 @@ function renderArt(){
   const key=cfg.theme+dayKey();if(key===artKey)return;artKey=key;
   const at=i=>new Pos(PUZZLES[i][1]);
   const start=new Pos();for(const t of ["e4","e5","Nf3","Nc6","Bc4","Bc5"])start.make(start.legal().find(m=>start.san(m)===t));
-  miniBoard($("hero"),start);miniBoard($("friendArt"),new Pos());
+  miniBoard($("hero"),start);{const q=at(5);miniBoard($("drillArt"),q,q.side===1);}miniBoard($("friendArt"),new Pos());
   {const q=new Pos();for(const t of ["d4","d5","c4"])q.make(q.legal().find(m=>q.san(m)===t));miniBoard($("openArt"),q);miniBoard($("importArt"),start,true);}
   for(const [id,i] of [["dailyArt",dailyIndex()],["puzzleArt",2],["rushArt",40]]){const q=at(i);miniBoard($(id),q,q.side===1);}
 }
@@ -1583,12 +1709,15 @@ function renderMenu(){
   paintAvatar($("myAvatar"),0,p?[...p.name][0].toUpperCase():"♞");
   $("greet").textContent=p?"Welcome, "+p.name:"Chess, your way";
   const fair=p?p.games.filter(x=>x.level&&x.winner!==null&&!x.from&&!x.retry):[];
-  $("subline").textContent=p?p.games.length+" game"+(p.games.length===1?"":"s")+" played":"Create a profile to save your games";
+  const played=p?p.games.filter(x=>!x.imported).length:0;
+  $("subline").textContent=p?played+" game"+(played===1?"":"s")+" played":"Create a profile to save your games";
   $("myRating").textContent=rating(fair);
   $("mContinue").style.display=liveGame()||g?"":"none";
   const lv=liveGame()?level:g&&g.level;
   $("mContinue").textContent="Continue game vs "+(lv?BOTS[lv]:"a friend");
   $("dailyInfo").textContent=p&&p.daily&&p.daily.last===dayKey()?"Solved ✓ · streak "+streak:streak?"Streak "+streak+" · keep it going":"A new mate every day";
+  {const all=myMistakes(),left=all.filter(m=>!fixedList().includes(m.key)).length;
+  $("drillInfo").textContent=!all.length?"Analyse your games to build this drill":left?left+" to fix, taken from your games":"All "+all.length+" fixed ✓";}
   $("openInfo").textContent=((p&&p.learned)||[]).length+" lines learned";
   $("puzzleInfo").textContent=((p&&p.solved)||[]).length+" of "+PUZZLES.length+" solved";
   $("rushInfo").textContent="3 minutes · best "+((p&&p.rushBest)||0);
@@ -1627,7 +1756,7 @@ $("mHistory").onclick=openProfile;
 $("bMenu").onclick=$("bHome").onclick=openMenu;
 $("bBack").onclick=()=>$("setup").classList.remove("show");
 $("bAnalyse").onclick=()=>{const g=rec||(owner&&owner.games[owner.games.length-1]);$("over").classList.remove("show");if(g)startReview(g);};
-document.addEventListener("visibilitychange",()=>{if(document.hidden)record();});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)return;record();if(review&&review.a.length)save();});
 // Android back button and the Escape key share this
 window.appBack=()=>{
   const a=document.querySelectorAll(".overlay.show"),o=a[a.length-1];
@@ -1646,9 +1775,10 @@ document.addEventListener("keydown",e=>{
 Object.assign(cfg,db.settings||{});
 const openSettings=()=>$("settings").classList.add("show");
 $("mSettings").onclick=$("bSettings").onclick=openSettings;
-for(const [id,key] of [["sSound","sound"],["sDots","dots"],["sFx","fx"],["sQueen","queen"],["sPre","pre"],["sBuzz","buzz"],["sChat","chat"],["sTurn","turn"]]){
-  $(id).checked=cfg[key];$(id).onchange=()=>{cfg[key]=$(id).checked;db.settings=cfg;save();};
+for(const [id,key] of [["sSound","sound"],["sDots","dots"],["sFx","fx"],["sQueen","queen"],["sPre","pre"],["sBuzz","buzz"],["sChat","chat"],["sTurn","turn"],["sGlass","glass"]]){
+  $(id).checked=cfg[key];$(id).onchange=()=>{cfg[key]=$(id).checked;document.body.classList.toggle("solid",!cfg.glass);db.settings=cfg;save();};
 }
+document.body.classList.toggle("solid",!cfg.glass);
 $("sTheme").value=cfg.theme;
 if(APP)$("bPgn").textContent="Share game";else $("buzzRow").style.display="none";
 const ICONS={bMenu:"M3 11l9-8 9 8M5 10v10h14V10",bNew:"M12 5v14M5 12h14",bUndo:"M9 7L4 12l5 5M4 12h10a6 6 0 016 6",
@@ -1728,11 +1858,11 @@ function analyseNext(){
   const local=()=>setTimeout(()=>{if(id===aJob)done(C.analyse(r.g.moves,i,150));},30);
   if(!aWorker){try{
     const src=ChessCore.toString()+";const C=ChessCore();onmessage=e=>{const d=e.data;postMessage({id:d.id,res:C.analyse(d.moves,d.i,d.time)});};";
-    aWorker=new Worker(URL.createObjectURL(new Blob([src],{type:"text/javascript"})));
+    aWorker=blobWorker("analysis",src);
   }catch(e){aWorker=null;}}
   if(!aWorker)return local();
   aWorker.onmessage=e=>{if(e.data.id===aJob)done(e.data.res);};
-  aWorker.onerror=e=>{e.preventDefault();aWorker=null;local();};
+  aWorker.onerror=e=>{e.preventDefault();errorLog.add("Analysis worker: "+e.message);aWorker=null;local();};
   aWorker.postMessage({id,moves:r.g.moves,i,time});
 }
 function evalText(v,final){
@@ -2006,23 +2136,26 @@ function puzzlePlay(m,dragged){
 $("mPuzzle").onclick=()=>{audio();const done=solved(),next=PUZZLES.findIndex((p,i)=>!done.includes(i));startPuzzle(next<0?0:next);};
 const stepPuzzle=d=>{
   if(puzzle.open)return openingStep(d);
+  if(puzzle.drill)return startDrill(puzzle.drill.list,puzzle.drill.k+d);
   const r=puzzle.retry;if(!r)return startPuzzle(puzzle.i+d);
   const list=mistakes(r.g),k=list.indexOf(r.ply);startRetry(r.g,list[(k+d+list.length)%list.length]);
 };
 $("pPrev").onclick=()=>stepPuzzle(-1);$("pNext").onclick=()=>stepPuzzle(1);
 $("pRetry").onclick=()=>stepPuzzle(0);
-$("pExit").onclick=()=>{const r=puzzle.retry;if(!r)return openMenu();endPuzzle();resetBoard();startReview(r.g);seek(r.ply+1);};
+$("pExit").onclick=()=>{const r=puzzle.retry;if(!r||puzzle.drill)return openMenu();endPuzzle();resetBoard();startReview(r.g);seek(r.ply+1);};
 
 /* ---------- retry your mistakes ---------- */
 const BAD=["inaccuracy","miss","mistake","blunder"];
 const mistakes=g=>(g.analysis||[]).map((a,i)=>BAD.includes(a.c)?i:-1).filter(i=>i>=0);
 function startRetry(g,ply){
-  cancelBot();gameId++;endReview();
+  if(!puzzle&&!review)record();
+  cancelBot();gameId++;endReview();endPuzzle();
   pos=new Pos();for(let i=0;i<ply;i++)pos.make(g.moves[i]);
   history=g.moves.slice(0,ply);sans=g.sans.slice(0,ply);legal=pos.legal();over=null;rec=null;level=0;timed=false;startPly=0;
   sel=-1;hint=0;drag=null;pendingPromo=false;flipped=pos.side===1;
   puzzle={i:-1,side:pos.side,left:1,busy:false,retry:{g,ply,best:g.analysis[ply].b}};
   puzzle.msg=(pos.side?"Black":"White")+" played "+g.sans[ply]+". Find a better move.";
+  document.querySelectorAll(".overlay").forEach(o=>o.classList.remove("show"));
   document.body.classList.add("puzzle");buildBoard();rebuild();refresh();
 }
 function retryPlay(m,dragged){
@@ -2033,7 +2166,8 @@ function retryPlay(m,dragged){
     knock(200,1,.12);toast("Not the move the analysis preferred. Try again.");return;
   }
   sans.push(pos.san(m));animateMove(m,dragged);pos.make(m);history.push(m);legal=pos.legal();
-  puzzle.busy=true;puzzle.msg="That's the move! "+sans[sans.length-1]+" ✓";[659,988].forEach((f,k)=>tone(f,k*.12,.35));refresh();
+  puzzle.busy=true;puzzle.msg="That's the move! "+sans[sans.length-1]+" ✓";
+  if(puzzle.drill){const list=fixedList(),key=puzzle.drill.list[puzzle.drill.k].key;if(!list.includes(key)){list.push(key);save();}}[659,988].forEach((f,k)=>tone(f,k*.12,.35));refresh();
 }
 $("rMist").onclick=()=>{
   const g=review.g,list=mistakes(g);
@@ -2060,17 +2194,116 @@ function parsePGN(text){
   if(!moves.length)return{error:"No moves found. Paste the text of one game."};
   return{moves,sans:list,tags};
 }
-$("mImport").onclick=()=>askText("Import a game (PGN)","Import & analyse","",text=>{
-  const r=parsePGN(text),p=me();if(r.error)return r.error;if(!p)return"Create a profile first.";
-  const winner={"1-0":0,"0-1":1,"1/2-1/2":-1}[r.tags.Result];
-  const g={id:newId(),date:Date.now(),level:0,human:0,tc:null,moves:r.moves,sans:r.sans,winner:winner===undefined?null:winner,reason:"Result",
-    imported:((r.tags.White||"White")+" vs "+(r.tags.Black||"Black")).slice(0,60)};
-  p.games.push(g);save();setTimeout(()=>startReview(g),0);
-});
+const RESULT={"1-0":0,"0-1":1,"1/2-1/2":-1};
+function gameFrom(r,extra){
+  const winner=RESULT[r.tags.Result];
+  return Object.assign({id:newId(),date:Date.now(),level:0,human:0,tc:null,moves:r.moves,sans:r.sans,winner:winner===undefined?null:winner,reason:"Result",
+    imported:((r.tags.White||"White")+" vs "+(r.tags.Black||"Black")).slice(0,60)},extra);
+}
+function pasteImport(){
+  askText("Paste PGN","Import","",text=>{
+    const p=me();if(!p)return"Create a profile first.";
+    const parts=text.split(/\n(?=\s*\[Event )/).filter(t=>t.trim()).slice(0,100);
+    const games=[],errors=[];
+    for(const t of parts){const r=parsePGN(t);r.error?errors.push(r.error):games.push(gameFrom(r));}
+    if(!games.length)return errors[0]||"No moves found. Paste the text of a game.";
+    p.games.push(...games);save();renderMenu();
+    if(games.length===1&&!errors.length)setTimeout(()=>startReview(games[0]),0);
+    else toast("Imported "+games.length+" games"+(errors.length?", "+errors.length+" could not be read":"")+". Find them in Profile.");
+  });
+}
+
+/* ---------- games from Chess.com and Lichess (public data, no password) ---------- */
+let onSite="chesscom", onFound=[], onJob=0, netSeq=0;
+const netWait={};
+window.netDone=(id,status,text)=>{const f=netWait[id];delete netWait[id];if(f)f({status,text});};
+// the Android app downloads natively; in a browser the page asks the site directly
+function netGet(url,accept){
+  if(APP&&APP.fetch)return new Promise(done=>{const id=++netSeq;netWait[id]=done;APP.fetch(id,url,accept);});
+  const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),30000);
+  return fetch(url,{headers:{Accept:accept},signal:stop.signal}).then(async r=>({status:r.status,text:await r.text()}),()=>({status:0,text:""})).finally(()=>clearTimeout(timer));
+}
+function netError(status,name){
+  if(status===404)return"There is no player called “"+name+"”.";
+  if(status===429)return"Too many requests. Wait a minute and try again.";
+  if(status===0)return"Could not connect. Check your internet connection.";
+  return"The site returned an error ("+status+"). Try again later.";
+}
+const readJSON=t=>{try{return JSON.parse(t);}catch(e){return null;}};
+function onlineGame(pgn,id,date,speed,user){
+  const r=parsePGN(String(pgn||""));if(r.error)return null;
+  const black=String(r.tags.Black||"").toLowerCase()===user.toLowerCase();
+  return gameFrom(r,{id,date:+date||Date.now(),tc:String(speed||"").slice(0,20),human:black?1:0,mine:true});
+}
+async function chesscomGames(user,limit){
+  const root="https://api.chess.com/pub/player/"+user.toLowerCase()+"/games/";
+  let res=await netGet(root+"archives","application/json");
+  if(res.status!==200)throw netError(res.status,user);
+  const data=readJSON(res.text),months=(data&&Array.isArray(data.archives)?data.archives:[]).filter(u=>typeof u==="string"&&u.startsWith(root)&&/\/\d{4}\/\d{2}$/.test(u));
+  const found=[];
+  // newest month first, one request at a time
+  for(let i=months.length-1;i>=0&&i>=months.length-6&&found.length<limit;i--){
+    res=await netGet(months[i],"application/json");
+    if(res.status!==200)throw netError(res.status,user);
+    const month=readJSON(res.text),list=month&&Array.isArray(month.games)?month.games:[];
+    for(let k=list.length-1;k>=0&&found.length<limit;k--){
+      const g=list[k];if(!g||g.rules!=="chess")continue;
+      const game=onlineGame(g.pgn,"cc:"+String(g.url).split("/").slice(-2).join("/").slice(0,36),g.end_time*1000,g.time_class,user);
+      if(game)found.push(game);
+    }
+  }
+  return found;
+}
+async function lichessGames(user,limit){
+  const res=await netGet("https://lichess.org/api/games/user/"+user+"?max="+limit+"&pgnInJson=true&clocks=false&evals=false","application/x-ndjson");
+  if(res.status!==200)throw netError(res.status,user);
+  return res.text.split("\n").map(readJSON).filter(g=>g&&g.variant==="standard")
+    .map(g=>onlineGame(g.pgn,"li:"+String(g.id).slice(0,30),g.createdAt,g.speed,user)).filter(Boolean);
+}
+const savedCopy=g=>{const p=me();return p&&p.games.find(x=>x.id===g.id);};
+function keep(g){const p=me();if(!p)return null;let have=savedCopy(g);if(!have){p.games.push(g);p.games.sort((a,b)=>a.date-b.date);save();have=g;}return have;}
+function renderFound(){
+  const box=$("onList");box.innerHTML="";
+  for(const g of onFound){
+    const row=el("div",undefined,"game"),info=el("div"),[res,cls]=outcome(g),open=el("button",savedCopy(g)?"Open":"Analyse");
+    info.append(el("strong",res,cls)," "+g.imported);
+    info.appendChild(el("small",[g.tc,Math.ceil(g.moves.length/2)+" moves",new Date(g.date).toLocaleDateString()].filter(Boolean).join(" · ")));
+    open.onclick=()=>{const saved=keep(g);if(saved)startReview(saved);};
+    row.append(info,open);box.appendChild(row);
+  }
+  $("onAll").style.display=onFound.length?"":"none";
+}
+function showSite(){
+  for(const b of $("onSite").children)b.classList.toggle("on",b.dataset.v===onSite);
+  const p=me();$("onUser").value=(p&&p.online&&p.online[onSite])||"";
+  onFound=[];onJob++;$("onStatus").textContent="Shows the latest 30 standard games. No password needed.";$("onGo").disabled=false;renderFound();
+}
+$("mImport").onclick=()=>{showSite();$("online").classList.add("show");};
+$("bProfImport").onclick=()=>{$("profile").classList.remove("show");$("mImport").click();};
+for(const b of $("onSite").children)b.onclick=()=>{onSite=b.dataset.v;showSite();};
+$("onForm").onsubmit=async e=>{
+  e.preventDefault();
+  const user=$("onUser").value.trim(),p=me(),status=$("onStatus");
+  if(!/^[A-Za-z0-9_-]{2,30}$/.test(user)){status.textContent="Enter a username: letters, numbers, - and _ only.";return;}
+  if(!p){status.textContent="Create a profile first.";return;}
+  const job=++onJob,site=onSite;onFound=[];renderFound();status.textContent="Downloading games…";$("onGo").disabled=true;$("onUser").blur();
+  try{
+    const found=await (site==="lichess"?lichessGames:chesscomGames)(user,30);
+    if(job!==onJob)return;
+    onFound=found;status.textContent=found.length?found.length+" games found.":"No standard games found for that player.";
+    if(found.length){(p.online||(p.online={}))[site]=user;save();}
+    renderFound();
+  }catch(err){if(job===onJob)status.textContent=typeof err==="string"?err:"Something went wrong reading the games.";}
+  if(job===onJob)$("onGo").disabled=false;
+};
+$("onAll").onclick=()=>{const before=me().games.length;for(const g of onFound)keep(g);const n=me().games.length-before;toast(n?"Saved "+n+" game"+(n===1?"":"s")+" to your history.":"Those games are already saved.");renderFound();renderMenu();};
+$("bPaste").onclick=pasteImport;
+$("onClose").onclick=()=>{onJob++;$("online").classList.remove("show");};
 
 /* ---------- backup & restore ---------- */
-$("bBackup").onclick=()=>askText("Back up your data","Copy",JSON.stringify(db,(k,v)=>k==="analysis"?undefined:v),text=>{
-  if(APP){APP.copy(text);toast("Copied. Paste it somewhere safe.");return;}
+const backupText=()=>JSON.stringify(db,(k,v)=>k==="analysis"?undefined:v);
+$("bBackup").onclick=()=>askText("Back up your data","Copy",backupText(),text=>{
+  if(APP){if(APP.copy(text)===false)return"This backup is too large to copy. Use Save backup file in Settings.";toast("Copied. Paste it somewhere safe.");return;}
   if(!navigator.clipboard){$("tArea").select();return"Select the text and copy it.";}
   navigator.clipboard.writeText(text).then(()=>toast("Copied. Paste it somewhere safe.")).catch(()=>{$("textbox").classList.add("show");$("tArea").select();$("tError").textContent="Select the text and copy it.";});
 });
@@ -2081,9 +2314,10 @@ function cleanGame(g){
   for(const m of g.moves){if(!p.legal().includes(m))return null;list.push(p.san(m));p.make(m);}
   const str=(v,n)=>typeof v==="string"?v.slice(0,n):null;
   return{id:str(g.id,40)||newId(),date:+g.date||Date.now(),level:g.level,human:g.human===1?1:0,tc:str(g.tc,20),moves:g.moves.slice(),sans:list,winner:g.winner,reason:str(g.reason,40),
-    from:Math.max(0,Math.min(g.moves.length,g.from|0)),retry:!!g.retry,imported:str(g.imported,60),clock:Array.isArray(g.clock)&&g.clock.length===2?g.clock.map(Number):null,inc:+g.inc||0};
+    mine:!!g.mine,from:Math.max(0,Math.min(g.moves.length,g.from|0)),retry:!!g.retry,imported:str(g.imported,60),clock:Array.isArray(g.clock)&&g.clock.length===2?g.clock.map(Number):null,inc:+g.inc||0};
 }
-$("bRestore").onclick=()=>askText("Restore from a backup","Restore","",text=>{
+$("bRestore").onclick=()=>askText("Restore from a backup","Restore","",restore);
+function restore(text){
   let data;try{data=JSON.parse(text);}catch(e){return"That is not a complete backup text.";}
   if(!data||!Array.isArray(data.profiles))return"That is not a Gambit backup.";
   let added=0,skipped=0;
@@ -2094,12 +2328,36 @@ $("bRestore").onclick=()=>askText("Restore from a backup","Restore","",text=>{
     for(const raw of q.games){const g=cleanGame(raw);if(!g){skipped++;continue;}if(!p.games.some(x=>x.id===g.id)){p.games.push(g);added++;}}
     if(q.daily&&typeof q.daily.last==="string"&&Number.isInteger(q.daily.streak)&&!p.daily)p.daily={last:q.daily.last.slice(0,10),streak:q.daily.streak};
     if(Array.isArray(q.learned))p.learned=[...new Set([...(p.learned||[]),...q.learned.filter(k=>typeof k==="string").map(k=>k.slice(0,60))])];
+    if(Array.isArray(q.fixed))p.fixed=[...new Set([...(p.fixed||[]),...q.fixed.filter(k=>typeof k==="string").map(k=>k.slice(0,60))])];
     if(Number.isInteger(q.rushBest))p.rushBest=Math.max(p.rushBest||0,Math.min(q.rushBest,PUZZLES.length));
     if(Array.isArray(q.solved))p.solved=[...new Set([...(p.solved||[]),...q.solved.filter(i=>Number.isInteger(i)&&i>=0&&i<PUZZLES.length)])];
   }
   if(!me()&&db.profiles.length)db.current=db.profiles[0].id;
   save();adopt();renderMenu();refresh();toast("Restored "+added+" game"+(added===1?"":"s")+(skipped?", skipped "+skipped+" damaged":"")+".");
-});
+}
+window.fileSaved=message=>toast(String(message));
+window.fileOpened=text=>{const problem=restore(String(text));if(problem)toast(problem);};
+$("bSaveFile").onclick=()=>{
+  const name="gambit-backup-"+new Date().toISOString().slice(0,10)+".json",text=backupText();
+  if(APP&&APP.saveFile)return APP.saveFile(name,text);
+  const a=document.createElement("a"),url=URL.createObjectURL(new Blob([text],{type:"application/json"}));
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+};
+$("bOpenFile").onclick=()=>{if(APP&&APP.openFile)return APP.openFile();$("fileIn").click();};
+$("fileIn").onchange=()=>{
+  const f=$("fileIn").files[0];$("fileIn").value="";if(!f)return;
+  if(f.size>12*1024*1024)return toast("That file is too large to be a backup.");
+  f.text().then(window.fileOpened,()=>toast("That file could not be read."));
+};
+$("bReport").onclick=()=>{
+  const text="Gambit Chess error report\n"+navigator.userAgent+"\n"+(APP&&APP.problems?APP.problems()+"\n":"")+errorLog.text();
+  askText("Error report","Copy",text,value=>{
+    if(APP){APP.copy(value);toast("Report copied");return;}
+    if(!navigator.clipboard){$("tArea").select();return"Select the text and copy it.";}
+    navigator.clipboard.writeText(value).then(()=>toast("Report copied")).catch(()=>toast("Select the text and copy it."));
+  });
+};
 
 function rushText(){
   const r=puzzle.rush,t=Math.ceil(r.left/1000);
@@ -2149,8 +2407,21 @@ function showStats(){
   row(["As White",...wdl(fair.filter(g=>!g.human))]);row(["As Black",...wdl(fair.filter(g=>g.human===1))]);
   let streak=0,best=0;for(const g of fair){streak=g.winner===g.human?streak+1:0;best=Math.max(best,streak);}
   // your own moves in analysed games against bots
+  {const tally=new Map();
+    for(const g of p.games){
+      const side=ownSideOf(g);if(side<0||g.winner===null||g.from||g.retry)continue;
+      const name=C.book(g.sans).opening||"Other",key=name+"|"+side;
+      const e=tally.get(key)||{name,side,n:0,w:0,d:0,l:0};e.n++;g.winner<0?e.d++:g.winner===side?e.w++:e.l++;tally.set(key,e);
+    }
+    const tb=$("openStats");tb.innerHTML="";
+    const add=cells=>{const tr=el("tr");for(const c of cells)tr.appendChild(el("td",c));tb.appendChild(tr);};
+    const top=[...tally.values()].sort((a,b)=>b.n-a.n).slice(0,8);
+    if(!top.length)add(["Finish or import a game to see this."]);
+    else{add(["Opening","Won","Drawn","Lost"]);for(const e of top)add([e.name+(e.side?" (Black)":" (White)"),e.w,e.d,e.l]);}
+  }
   const mineMoves=p.games.filter(g=>g.level&&g.analysis).flatMap(g=>g.analysis.filter((a,i)=>i>=(g.from||0)&&(i&1)===g.human));
-  const accuracy=mineMoves.length?(mineMoves.reduce((n,a)=>n+a.acc,0)/mineMoves.length).toFixed(1)+"%":"analyse a game to see it";
+  const seen=p.games.filter(g=>ownSideOf(g)>=0&&g.analysis).flatMap(g=>g.analysis.filter((a,i)=>i>=(g.from||0)&&(i&1)===g.human));
+  const accuracy=seen.length?(seen.reduce((n,a)=>n+a.acc,0)/seen.length).toFixed(1)+"%":"analyse a game to see it";
   $("facts").textContent="Win streak "+streak+" (best "+best+") · Puzzle Rush best "+(p.rushBest||0)+" · Accuracy: "+accuracy;
   const won=fair.filter(g=>g.winner===g.human),done=(p.solved||[]).length;
   const list=[
@@ -2251,6 +2522,29 @@ $("mOpen").onclick=()=>{audio();showOpenings();};
 for(const b of $("openSide").children)b.onclick=()=>{openColor=+b.dataset.v;showOpenings();};
 $("bCloseOpen").onclick=()=>$("openings").classList.remove("show");
 
+// your side of a game: bot games, and online games found by your username
+const ownSideOf=g=>g.level||g.mine?g.human:-1;
+function myMistakes(){
+  const p=me(),out=[];if(!p)return out;
+  for(const g of p.games.slice().reverse()){
+    const side=ownSideOf(g);if(side<0||!g.analysis)continue;
+    g.analysis.forEach((a,i)=>{if((i&1)===side&&i>=(g.from||0)&&["miss","mistake","blunder"].includes(a.c))out.push({g,ply:i,key:g.id+":"+i});});
+  }
+  return out;
+}
+const fixedList=()=>{const p=me();return p?(p.fixed||(p.fixed=[])):[];};
+function startDrill(list,k){
+  k=(k+list.length)%list.length;const {g,ply}=list[k];
+  startRetry(g,ply);puzzle.drill={list,k};
+  puzzle.msg="Mistake "+(k+1)+" of "+list.length+" · you played "+g.sans[ply]+". Find better."+(fixedList().includes(list[k].key)?" ✓":"");
+  refresh();
+}
+$("mDrill").onclick=()=>{
+  const list=myMistakes();
+  if(!list.length)return toast("Analyse one of your games first. Any mistakes you made will show up here.");
+  audio();const next=list.findIndex(m=>!fixedList().includes(m.key));startDrill(list,next<0?0:next);
+};
+
 // menu artwork
 
 /* ---------- main loop ---------- */
@@ -2288,6 +2582,7 @@ if(cfg.play&&BOTINFO[cfg.play.level]){playLevel=cfg.play.level;playTc=String(cfg
 renderMenu();if(!me())openProfile();
 resize();rebuild(true);legal=pos.legal();refresh();
 requestAnimationFrame(frame);
+window.gameReady=true;
 })();
 </script>
 </body>
