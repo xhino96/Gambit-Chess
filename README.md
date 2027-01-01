@@ -1,6 +1,6 @@
 ▶ Play online
 
-https://xhino96.github.io/Gambit-Chess/play.html
+https://xhino96.github.io/Gambit-Chess/
 
 Free chess in your browser or on Android, with no account to sign up for.
 
