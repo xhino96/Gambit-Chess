@@ -226,6 +226,66 @@ body.solid .modal,body.solid .tabs,body.solid #toast{-webkit-backdrop-filter:non
 }
 .cards .tile:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;align-items:center!important}
 #settings .modal{gap:9px;padding:18px}#settings .check{padding:1px 0}
+.game{flex-wrap:wrap;justify-content:flex-end}.game>div{flex:1 1 170px}
+body.puzzle .captured{visibility:hidden}
+#promo .modal{max-width:100%;padding:12px;gap:8px}#promo canvas{width:min(64px,14vw);height:min(64px,14vw)}
+@media(max-width:380px){
+.stats{grid-template-columns:repeat(3,1fr)}.stats b{font-size:19px}
+#quick button{min-width:0;padding:10px 4px;font-size:13px}
+.modal{padding:18px}#greet{font-size:20px}
+}
+/* main menu icons and hero */
+.ico{width:46px;height:46px;flex:none;border-radius:15px;display:flex;align-items:center;justify-content:center;font-style:normal;box-shadow:inset 0 1px 0 #fff6,0 8px 18px #0005}
+.ico svg{width:25px;height:25px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico.blue{background:linear-gradient(145deg,#6db8ff,#2a5fd6)}.ico.red{background:linear-gradient(145deg,#ff8f8f,#d0334f)}
+.ico.green{background:linear-gradient(145deg,#6fe0a0,#148a58)}.ico.orange{background:linear-gradient(145deg,#ffc46b,#e0681a)}
+.ico.purple{background:linear-gradient(145deg,#bf9bff,#6a35c9)}.ico.pink{background:linear-gradient(145deg,#ff97d0,#c0308a)}
+.ico.teal{background:linear-gradient(145deg,#72e4df,#11828f)}
+.cards .tile .ico{width:48px;height:48px}
+#myAvatar{width:54px;height:54px;cursor:pointer;border-radius:50%}
+.hello{padding:2px 2px 4px}
+.app button.tile.big{position:relative;overflow:hidden;min-height:168px;justify-content:flex-start;flex-direction:row-reverse;padding:18px!important}
+.tile.big canvas{width:132px;height:132px;transform:rotate(7deg);border-radius:16px;box-shadow:0 18px 34px #0009}
+.tile.big span{flex:1}.tile.big b{font-size:25px;letter-spacing:-.5px;line-height:1.15;margin-bottom:6px}
+.tile.big em{display:inline-block;margin-top:12px;font-style:normal;font-weight:700;color:#241a05;background:linear-gradient(180deg,#ffd98a,#e3ae47);border-radius:30px;padding:7px 16px;box-shadow:0 8px 20px rgba(227,174,71,.35)}
+@media(max-width:380px){.tile.big canvas{width:100px;height:100px}.tile.big b{font-size:21px}}
+/* profile */
+#profile .modal{text-align:center}
+.pfHead{display:flex;justify-content:center;flex:none}
+#bAvatar{position:relative;background:none;border:0;box-shadow:none;padding:0;border-radius:50%}
+#pfAvatar{display:block;width:104px;height:104px;border-radius:50%;box-shadow:0 14px 34px #0008,0 0 0 5px #ffffff14}
+#bAvatar i{position:absolute;right:0;bottom:2px;width:30px;height:30px;border-radius:50%;background:#fff;color:#1b1e27;font-style:normal;line-height:30px;box-shadow:0 4px 10px #0007}
+#profTitle{margin-top:-4px;font-size:26px}
+.pfRank{margin-top:-12px;color:var(--gold);font-weight:600;font-size:14px}
+#avEdit{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px;flex:none}#avEdit[hidden]{display:none}
+.swatches{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.swatches+.swatches{margin-top:12px}
+.swatches button{padding:2px;border-radius:50%;background:none;border:2px solid transparent;box-shadow:none;line-height:0}
+.swatches button.on{border-color:#fff;background:none}
+.swatches canvas{width:40px;height:40px}.swatches .dot{width:32px;height:32px}.swatches .dot.on{box-shadow:inset 0 0 0 3px #0008}
+#wdl{flex:none}.bar{display:flex;gap:3px;height:10px;border-radius:10px;overflow:hidden;background:var(--panel2)}
+.bar .w{background:#5fd27a}.bar .d{background:#9aa2b8}.bar .l{background:#ff7d6e}
+.key{display:flex;justify-content:space-between;margin-top:7px;font-size:13px;color:var(--dim)}.key b{color:var(--text)}
+#profile .stats{grid-template-columns:repeat(3,1fr)}
+#profile .field>label{text-align:left}
+.game{text-align:left}
+.game .badge{flex:none;width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;background:var(--panel2)}
+.game .badge.win{background:rgba(95,210,122,.22)}.game .badge.loss{background:rgba(255,125,110,.22)}
+.game>div{flex-basis:150px}
+#manage{text-align:left;flex:none}#manage summary{cursor:pointer;color:var(--dim);font-size:13px;text-align:center;padding:4px}
+#manage[open] summary{margin-bottom:10px}#manage .field+.field{margin-top:10px}
+#manage.first summary{display:none}
+.swatches{display:grid;grid-template-columns:repeat(4,48px)}
+.swatches button{display:flex;align-items:center;justify-content:center;width:48px;height:48px}.swatches .dot{width:40px;height:40px;margin:4px}
+.app button.recent{align-items:center;justify-content:flex-start;gap:12px;padding:10px 14px}
+.recent>span:not(.go){flex:1;min-width:0}.recent .go{color:var(--dim);font-size:22px}
+.badge{flex:none;width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;background:var(--panel2)}
+.badge.win{background:rgba(95,210,122,.22)}.badge.loss{background:rgba(255,125,110,.22)}
+.game>div{flex:1 1 0}.game>.acts{flex:1 0 100%;display:flex;gap:8px}.acts button{padding:7px 14px}.acts .grow{flex:1}.acts .primary{flex:1}
+#games{max-height:none;overflow:visible}
+.xbar{position:sticky;top:0;z-index:3;flex:none;height:0;display:flex;justify-content:flex-end;align-items:flex-start;margin-bottom:-14px}
+.xbar button{width:40px;height:40px;flex:none;padding:0;margin:-8px -8px 0 0;border-radius:50%;background:rgba(58,63,92,.95);font-size:17px;line-height:1}
+#settings .xbar{margin-bottom:-9px}.overlay.required .xbar{display:none}
+.acts .bin{color:#ff8a7a;display:flex;align-items:center;justify-content:center}.bin svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-height:520px) and (max-width:820px){.tabs button{flex-direction:row;justify-content:center;gap:8px}.pages{padding-bottom:84px}}
 </style>
 </head>
@@ -263,21 +323,22 @@ body.solid .modal,body.solid .tabs,body.solid #toast{-webkit-backdrop-filter:non
   <div class="app">
     <div class="pages">
       <div class="page on" id="pageHome">
-        <div class="hello"><canvas id="myAvatar" width="96" height="96"></canvas><div><p id="greet"></p><small id="subline"></small></div><span class="pill" id="myRating" title="Rating inside this game"></span></div>
+        <div class="hello"><canvas id="myAvatar" width="132" height="132" role="button" tabindex="0" aria-label="Open your profile"></canvas><div><p id="greet"></p><small id="subline"></small></div><span class="pill" id="myRating" title="Rating inside this game"></span></div>
         <button class="primary cta" id="mContinue">Continue game</button>
-        <button class="tile big" id="mBot"><canvas id="hero" width="240" height="240"></canvas><span><b>Play vs computer</b><small>Five opponents, from beginner to expert</small></span></button>
+        <button class="tile big" id="mBot"><canvas id="hero" width="240" height="240"></canvas><span><b>Play vs computer</b><small>Five opponents, from beginner to expert</small><em>Play now ›</em></span></button>
         <div class="chips" id="quick"><button data-tc="180|2">⚡ 3 + 2</button><button data-tc="600|5">⏱ 10 + 5</button><button data-tc="0|0">∞ No clock</button></div>
-        <button class="tile" id="mImport"><canvas id="importArt" width="144" height="144"></canvas><span><b>Import from Chess.com or Lichess</b><small>Type a username and analyse your games</small></span></button>
+        <button class="tile" id="mImport"><i class="ico blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M7 10l5 5 5-5M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg></i><span><b>Import from Chess.com or Lichess</b><small>Type a username and analyse your games</small></span></button>
+        <h2>Train and play</h2>
         <div class="cards">
-          <button class="tile" id="mDaily"><canvas id="dailyArt" width="144" height="144"></canvas><span><b>Daily puzzle</b><small id="dailyInfo"></small></span></button>
-          <button class="tile" id="mPuzzle"><canvas id="puzzleArt" width="144" height="144"></canvas><span><b>Puzzles</b><small id="puzzleInfo"></small></span></button>
-          <button class="tile" id="mRush"><canvas id="rushArt" width="144" height="144"></canvas><span><b>Puzzle Rush</b><small id="rushInfo"></small></span></button>
-          <button class="tile" id="mFriend"><canvas id="friendArt" width="144" height="144"></canvas><span><b>Two players</b><small>Share one screen</small></span></button>
-          <button class="tile" id="mOpen"><canvas id="openArt" width="144" height="144"></canvas><span><b>Openings</b><small id="openInfo"></small></span></button>
+          <button class="tile" id="mDaily"><i class="ico red"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM4 10h16M8 3v5M16 3v5M9 15.5l2 2 4-4"/></svg></i><span><b>Daily puzzle</b><small id="dailyInfo"></small></span></button>
+          <button class="tile" id="mPuzzle"><i class="ico green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h5a2.5 2.5 0 115 0h5v5a2.5 2.5 0 100 5v3H4z"/></svg></i><span><b>Puzzles</b><small id="puzzleInfo"></small></span></button>
+          <button class="tile" id="mRush"><i class="ico orange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 10-13h-7z"/></svg></i><span><b>Puzzle Rush</b><small id="rushInfo"></small></span></button>
+          <button class="tile" id="mOpen"><i class="ico purple"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg></i><span><b>Openings</b><small id="openInfo"></small></span></button>
+          <button class="tile" id="mDrill"><i class="ico pink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 8a4 4 0 100 8 4 4 0 000-8zM12 12h.01"/></svg></i><span><b>Learn from your mistakes</b><small id="drillInfo"></small></span></button>
+          <button class="tile" id="mFriend"><i class="ico teal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2.5 20c1-6 12-6 13 0M16 4.5a3.5 3.5 0 010 6.500M18 15c2 1 3 2.500 3.500 5"/></svg></i><span><b>Two players</b><small>Share one screen</small></span></button>
         </div>
-        <button class="tile" id="mDrill"><canvas id="drillArt" width="144" height="144"></canvas><span><b>Learn from your mistakes</b><small id="drillInfo"></small></span></button>
         <h2>Recent games</h2><div id="recent" style="display:contents"></div>
-        <small class="muted">Version 2.4</small>
+        <small class="muted">Version 2.7</small>
       </div>
       <div class="page" id="pagePlay">
         <h2>Choose your opponent</h2><div id="bots" style="display:contents"></div>
@@ -323,16 +384,24 @@ body.solid .modal,body.solid .tabs,body.solid #toast{-webkit-backdrop-filter:non
 
 <div class="overlay" id="profile">
   <div class="modal">
+    <div class="pfHead" id="pfHead">
+      <button type="button" id="bAvatar" aria-label="Change avatar" aria-expanded="false"><canvas id="pfAvatar" width="264" height="264"></canvas><i aria-hidden="true">✎</i></button>
+    </div>
     <h2 id="profTitle">Your profile</h2>
-    <div class="field" id="pickField"><label for="pick">Playing as</label><div class="row"><select id="pick"></select><button id="bDelProfile">Delete</button></div></div>
-    <form class="field" id="nameForm"><label for="pname" id="nameLabel">Name</label>
-      <div class="row"><input id="pname" maxlength="20" autocomplete="off" placeholder="Enter your name"><button class="primary" id="bCreate">Create</button><button type="button" id="bRename">Rename</button></div></form>
     <div id="profBody" style="display:contents">
+      <p class="pfRank" id="pfRank"></p>
+      <div id="avEdit" hidden><div class="swatches" id="avIcons"></div><div class="swatches" id="avColors"></div></div>
+      <div id="wdl"></div>
       <div class="stats" id="stats"></div>
       <button id="bProfImport">Import from Chess.com or Lichess</button>
       <div class="field"><label>Game history</label><div id="games"></div></div>
-      <div class="seg"><button id="bStats">Statistics &amp; achievements</button><button id="bCloseProfile">Close</button></div>
     </div>
+    <details id="manage"><summary>Manage profiles</summary>
+      <div class="field" id="pickField"><label for="pick">Playing as</label><div class="row"><select id="pick"></select><button id="bDelProfile">Delete</button></div></div>
+      <form class="field" id="nameForm"><label for="pname" id="nameLabel">Name</label>
+        <div class="row"><input id="pname" maxlength="20" autocomplete="off" placeholder="Enter your name"><button class="primary" id="bCreate">Create</button><button type="button" id="bRename">Rename</button></div></form>
+    </details>
+    <div class="seg" id="pfFoot"><button id="bStats">Statistics &amp; achievements</button><button id="bCloseProfile">Close</button></div>
     <p class="muted" id="storeWarn"></p>
   </div>
 </div>
@@ -353,7 +422,7 @@ body.solid .modal,body.solid .tabs,body.solid #toast{-webkit-backdrop-filter:non
     <div class="seg"><button id="bSaveFile">Save backup file</button><button id="bOpenFile">Open backup file</button></div>
     <input type="file" id="fileIn" accept=".json,application/json,text/plain" hidden>
     <div class="seg"><button id="bReport">Copy error report</button></div>
-    <p class="muted">Gambit Chess version 2.4</p>
+    <p class="muted">Gambit Chess version 2.7</p>
     <button class="primary" id="bCloseSettings">Done</button>
   </div>
 </div>
@@ -1242,7 +1311,7 @@ function panel(el,col){
   const vs=level>0, isBot=vs&&col!==human;
   el.innerHTML="";
   const av=document.createElement("canvas");av.width=av.height=72;av.className="avatar";
-  if(isBot)paintAvatar(av,level);else paintAvatar(av,0,vs?(owner?[...owner.name][0].toUpperCase():"♞"):(col?"B":"W"));
+  if(isBot)paintAvatar(av,level);else if(vs)paintAvatar(av,0,initial(owner),lookOf(owner));else paintAvatar(av,0,col?"B":"W",{icon:0,color:col?7:0});
   const who=document.createElement("div");who.className="who";
   const nm=document.createElement("div");nm.className="name";
   nm.textContent=(isBot?BOTS[level]:vs?(owner?owner.name:"You"):(playerName(col)||(col?"Black":"White")))+(isBot&&thinking?" · thinking…":"");
@@ -1558,31 +1627,62 @@ function renderProfile(){
   $("profTitle").textContent=has?p.name:"Create your profile";
   $("pickField").style.display=has?"":"none";$("bRename").style.display=has?"":"none";
   $("profBody").style.display=has?"contents":"none";
+  $("pfHead").style.display=$("pfFoot").style.display=has?"":"none";
+  $("manage").classList.toggle("first",!has);if(!has)$("manage").open=true;
   $("nameLabel").textContent=has?"New profile or new name":"Name";
   $("bCreate").textContent=has?"Add new":"Create";
   const pick=$("pick");pick.innerHTML="";
   for(const q of db.profiles){const o=el("option",q.name);o.value=q.id;o.selected=q.id===db.current;pick.appendChild(o);}
   if(!has)return;
   const bot=p.games.filter(g=>g.level&&g.winner!==null&&!g.from&&!g.retry),n=c=>bot.filter(g=>outcome(g)[0]===c).length;
+  paintAvatar($("pfAvatar"),0,initial(p),lookOf(p));renderAvatarEditor(p);
+  const elo=rating(bot),won=n("Won"),lost=n("Lost"),drawn=n("Draw"),total=won+lost+drawn;
+  const title=elo<700?"Newcomer":elo<950?"Casual player":elo<1200?"Club player":elo<1450?"Strong club player":"Expert";
+  $("pfRank").textContent=title+" · rating "+elo;
+  const wdl=$("wdl");wdl.innerHTML="";
+  const bar=el("div",undefined,"bar"),key=el("div",undefined,"key");
+  for(const [label,v,cls] of [["Won",won,"w"],["Drawn",drawn,"d"],["Lost",lost,"l"]]){
+    if(v){const part=el("i",undefined,cls);part.style.flex=v;bar.appendChild(part);}
+    const item=el("span",undefined,cls);item.append(el("b",v)," "+label);key.appendChild(item);
+  }
+  wdl.append(bar,key);wdl.style.display=total?"":"none";
   const st=$("stats");st.innerHTML="";
-  for(const [label,v] of [["Games",p.games.filter(g=>!g.imported).length],["Won",n("Won")],["Lost",n("Lost")],["Drawn",n("Draw")],["Rating",rating(bot)]]){const d=el("div");d.append(el("b",v),label);st.appendChild(d);}
+  for(const [label,v] of [["Games",p.games.filter(g=>!g.imported).length],["Win rate",total?Math.round(won*100/total)+"%":"–"],["Puzzles",(p.solved||[]).length]]){const d=el("div");d.append(el("b",v),label);st.appendChild(d);}
   const list=$("games");list.innerHTML="";
   if(!p.games.length)list.appendChild(el("p","No games yet. Play one and it will appear here.","muted"));
   for(const g of p.games.slice().reverse()){
     const row=el("div",undefined,"game"),info=el("div"),[res,cls]=outcome(g);
-    const head=el("strong",res,cls);
+    const head=el("strong",res,cls),badge=el("i",res==="Unfinished"?"…":res==="Draw"?"½":cls==="win"?"W":cls==="loss"?"L":"✓","badge "+cls);
     info.append(head,g.imported?" · "+g.imported:" vs "+(g.level?BOTS[g.level]:"a friend"));
     info.appendChild(el("small",[g.imported?"Imported":null,g.from?"from move "+(Math.floor(g.from/2)+1):null,g.retry?"after takeback":null,g.level?(g.human?"Black":"White"):null,Math.ceil(g.moves.length/2)+(g.moves.length>2?" moves":" move"),g.winner===null?null:g.reason,g.tc].filter(Boolean).join(" · ")));
     info.appendChild(el("small",new Date(g.date).toLocaleString([], {dateStyle:"medium",timeStyle:"short"})));
-    const v=el("button","Analyse"),x=el("button","✕");x.title="Delete game";x.setAttribute("aria-label","Delete game");
+    const v=el("button","Analyse"),x=el("button",undefined,"bin");x.title="Delete game";
+    x.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';x.setAttribute("aria-label","Delete game");
     v.onclick=()=>startReview(g);
     x.onclick=()=>{if(!confirm("Delete this game from your history?"))return;p.games=p.games.filter(q=>q!==g);if(g===rec){rec=null;recorded=true;}save();renderProfile();renderMenu();};
-    row.append(info);
-    if(g.winner===null&&!g.imported){const c=el("button","Resume");c.onclick=()=>resume(g);row.append(c);}
-    row.append(v,x);list.appendChild(row);
+    const acts=el("div",undefined,"acts");
+    if(g.winner===null&&!g.imported){const c=el("button","Resume","primary");c.onclick=()=>resume(g);acts.append(c);}
+    v.className="grow";acts.append(v,x);row.append(badge,info,acts);list.appendChild(row);
   }
 }
-function openProfile(){renderProfile();$("pname").value="";$("profile").classList.add("show");}
+function renderAvatarEditor(p){
+  const now=lookOf(p),icons=$("avIcons"),colors=$("avColors");icons.innerHTML="";colors.innerHTML="";
+  const choose=(k,v)=>{p.avatar=Object.assign(lookOf(p),{[k]:v});save();renderProfile();renderMenu();refresh();};
+  EMBLEMS.forEach((type,i)=>{
+    const b=el("button",undefined,i===now.icon?"on":""),c=el("canvas");c.width=c.height=96;b.type="button";
+    b.setAttribute("aria-label",["Initial","King","Queen","Rook","Bishop","Knight","Pawn"][i]);b.setAttribute("aria-pressed",i===now.icon);
+    paintAvatar(c,0,initial(p),{icon:i,color:now.color});b.appendChild(c);b.onclick=()=>choose("icon",i);icons.appendChild(b);
+  });
+  LOOKS.forEach((pair,i)=>{
+    const b=el("button",undefined,"dot"+(i===now.color?" on":""));b.type="button";
+    b.style.background="linear-gradient(145deg,"+pair[0]+","+pair[1]+")";
+    b.setAttribute("aria-label","Colour "+(i+1));b.setAttribute("aria-pressed",i===now.color);b.onclick=()=>choose("color",i);colors.appendChild(b);
+  });
+}
+$("bAvatar").onclick=()=>{const box=$("avEdit");box.hidden=!box.hidden;$("bAvatar").setAttribute("aria-expanded",!box.hidden);};
+$("myAvatar").onclick=()=>openProfile();
+$("myAvatar").onkeydown=e=>{if(e.key==="Enter")openProfile();};
+function openProfile(){renderProfile();$("avEdit").hidden=true;if(me())$("manage").open=false;$("pname").value="";$("profile").classList.add("show");}
 function nameTaken(name,except){return db.profiles.some(p=>p!==except&&p.name.toLowerCase()===name.toLowerCase());}
 function readName(except){
   const name=$("pname").value.trim().slice(0,20);
@@ -1607,6 +1707,11 @@ $("bDelProfile").onclick=()=>{
   save();adopt();renderProfile();refresh();renderMenu();
 };
 $("bCloseProfile").onclick=()=>$("profile").classList.remove("show");
+// long windows get a close button at the top that stays put while scrolling
+for(const [id,closer] of [["profile","bCloseProfile"],["settings","bCloseSettings"],["stat","bCloseStats"],["openings","bCloseOpen"],["online","onClose"]]){
+  const bar=el("div",undefined,"xbar"),b=el("button","✕");b.type="button";b.setAttribute("aria-label","Close");
+  b.onclick=()=>$(closer).click();bar.appendChild(b);$(id).querySelector(".modal").prepend(bar);
+}
 $("profile").onclick=e=>{if(e.target===$("profile")&&me())$("profile").classList.remove("show");};
 
 /* ---------- replaying a saved game ---------- */
@@ -1655,11 +1760,26 @@ const liveGame=()=>!review&&!over&&!!rec&&history.length>0&&owner===(me()||null)
 const lastUnfinished=()=>{const p=me();return p?p.games.slice().reverse().find(g=>g.winner===null&&!g.imported&&g.moves.length):null;};
 const BOTINFO=[null,["Pip",500,"Just learning. Leaves pieces hanging.",P,"#5aa469"],["Marlo",800,"Friendly, and a bit careless.",N,"#4c8fc4"],
   ["Vera",1100,"Solid club player.",B,"#8a6cc4"],["Orsk",1400,"Punishes loose moves.",R,"#c4713f"],["Athena",1700,"Calculates deep. No mercy.",Q,"#b8455a"]];
-function paintAvatar(c,level,letter){
-  const g=c.getContext("2d"),w=c.width;g.clearRect(0,0,w,w);
-  g.fillStyle=level?BOTINFO[level][4]:"#e0b35a";g.beginPath();g.arc(w/2,w/2,w/2,0,7);g.fill();
-  if(level)g.drawImage(makePiece(BOTINFO[level][3],0,w*.82),w*.09,w*.07);
-  else{g.fillStyle="#1b1405";g.font=`800 ${w*.5}px system-ui`;g.textAlign="center";g.textBaseline="middle";g.fillText(letter,w/2,w*.54);}
+// colour pairs a player can choose; the bots use their own
+const LOOKS=[["#ffd98a","#c98a22"],["#7cc4ff","#2458c9"],["#7ee6a8","#12875a"],["#c9a2ff","#6631c4"],["#ff9d9d","#c22f4c"],["#ffb37c","#d25a14"],["#83eae6","#0e7f8f"],["#b9c1d6","#474f6b"]];
+const EMBLEMS=[0,K,Q,R,B,N,P];               // 0 is the first letter of the name
+const lookOf=p=>{const a=p&&p.avatar||{};return{icon:EMBLEMS[a.icon]!==undefined?a.icon|0:0,color:LOOKS[a.color]?a.color|0:0};};
+const initial=p=>p?[...p.name][0].toUpperCase():"♞";
+function paintAvatar(c,level,letter,look){
+  const g=c.getContext("2d"),w=c.width,r=w/2;g.clearRect(0,0,w,w);
+  const pair=level?[BOTINFO[level][4],BOTINFO[level][4]]:LOOKS[look?look.color:0];
+  g.save();g.beginPath();g.arc(r,r,r,0,7);g.clip();
+  const back=g.createLinearGradient(w*.15,0,w*.85,w);back.addColorStop(0,pair[0]);back.addColorStop(1,pair[1]);
+  g.fillStyle=back;g.fillRect(0,0,w,w);
+  if(level){const shade=g.createLinearGradient(0,0,0,w);shade.addColorStop(0,"#fff4");shade.addColorStop(1,"#0006");g.fillStyle=shade;g.fillRect(0,0,w,w);}
+  const gloss=g.createRadialGradient(w*.34,w*.18,0,w*.34,w*.18,w*.62);gloss.addColorStop(0,"#fff8");gloss.addColorStop(1,"#fff0");
+  g.fillStyle=gloss;g.fillRect(0,0,w,w);
+  const type=level?BOTINFO[level][3]:look?EMBLEMS[look.icon]:0;
+  g.shadowColor="#0007";g.shadowBlur=w*.07;g.shadowOffsetY=w*.04;
+  if(type)g.drawImage(makePiece(type,0,w*.8),w*.1,w*.085);
+  else{g.fillStyle="#fff";g.font=`800 ${w*.48}px system-ui`;g.textAlign="center";g.textBaseline="middle";g.fillText(letter,r,w*.535);}
+  g.restore();
+  g.strokeStyle="#ffffff70";g.lineWidth=Math.max(1,w*.022);g.beginPath();g.arc(r,r,r-g.lineWidth/2,0,7);g.stroke();
 }
 function miniBoard(c,p,flip){
   const g=c.getContext("2d"),q=c.width/8,th={walnut:["#e8cfa4","#9c6a43"],green:["#ecedd1","#6f9455"],slate:["#dde3ea","#6c829c"],midnight:["#aab3cf","#4a5478"],rose:["#f0d9c8","#a4525a"]}[cfg.theme];
@@ -1696,17 +1816,14 @@ function startBot(level,tc){
   newGame();
 }
 function renderArt(){
-  const key=cfg.theme+dayKey();if(key===artKey)return;artKey=key;
-  const at=i=>new Pos(PUZZLES[i][1]);
+  const key=cfg.theme;if(key===artKey)return;artKey=key;
   const start=new Pos();for(const t of ["e4","e5","Nf3","Nc6","Bc4","Bc5"])start.make(start.legal().find(m=>start.san(m)===t));
-  miniBoard($("hero"),start);{const q=at(5);miniBoard($("drillArt"),q,q.side===1);}miniBoard($("friendArt"),new Pos());
-  {const q=new Pos();for(const t of ["d4","d5","c4"])q.make(q.legal().find(m=>q.san(m)===t));miniBoard($("openArt"),q);miniBoard($("importArt"),start,true);}
-  for(const [id,i] of [["dailyArt",dailyIndex()],["puzzleArt",2],["rushArt",40]]){const q=at(i);miniBoard($(id),q,q.side===1);}
+  miniBoard($("hero"),start);
 }
 function renderMenu(){
   const p=me(),g=lastUnfinished(),streak=streakNow(p);
   renderArt();
-  paintAvatar($("myAvatar"),0,p?[...p.name][0].toUpperCase():"♞");
+  paintAvatar($("myAvatar"),0,initial(p),lookOf(p));
   $("greet").textContent=p?"Welcome, "+p.name:"Chess, your way";
   const fair=p?p.games.filter(x=>x.level&&x.winner!==null&&!x.from&&!x.retry):[];
   const played=p?p.games.filter(x=>!x.imported).length:0;
@@ -1727,8 +1844,8 @@ function renderMenu(){
   for(const x of list){
     const b=el("button",undefined,"recent"),[res,cls]=outcome(x),a=el("span");
     a.append(el("b",x.imported||"vs "+(x.level?BOTS[x.level]:"a friend")),el("small",Math.ceil(x.moves.length/2)+" moves · "+new Date(x.date).toLocaleDateString()));
-    const r=el("b",res);r.style.color=cls==="win"?"#7fdc8a":cls==="loss"?"#ff8a7a":"";
-    b.append(a,r);b.onclick=()=>startReview(x);box.appendChild(b);
+    const badge=el("i",res==="Unfinished"?"…":res==="Draw"?"½":cls==="win"?"W":cls==="loss"?"L":"✓","badge "+cls);badge.title=res;
+    b.setAttribute("aria-label",res+", "+a.textContent);b.append(badge,a,el("span","›","go"));b.onclick=()=>startReview(x);box.appendChild(b);
   }
   renderPlay();
 }
@@ -2326,6 +2443,7 @@ function restore(text){
     let p=db.profiles.find(x=>x.id===q.id);
     if(!p){let name=q.name.trim().slice(0,20)||"Player";while(nameTaken(name))name=name.slice(0,17)+" *";p={id:typeof q.id==="string"?q.id.slice(0,40):newId(),name,games:[]};db.profiles.push(p);}
     for(const raw of q.games){const g=cleanGame(raw);if(!g){skipped++;continue;}if(!p.games.some(x=>x.id===g.id)){p.games.push(g);added++;}}
+    if(q.avatar&&!p.avatar)p.avatar=lookOf(q);
     if(q.daily&&typeof q.daily.last==="string"&&Number.isInteger(q.daily.streak)&&!p.daily)p.daily={last:q.daily.last.slice(0,10),streak:q.daily.streak};
     if(Array.isArray(q.learned))p.learned=[...new Set([...(p.learned||[]),...q.learned.filter(k=>typeof k==="string").map(k=>k.slice(0,60))])];
     if(Array.isArray(q.fixed))p.fixed=[...new Set([...(p.fixed||[]),...q.fixed.filter(k=>typeof k==="string").map(k=>k.slice(0,60))])];
