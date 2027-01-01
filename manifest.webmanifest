@@ -2,7 +2,7 @@
   "name": "Gambit Chess",
   "short_name": "Gambit",
   "id": "/Gambit-Chess/",
-  start_url: "/Gambit-Chess/index.html",
+  "start_url: "/Gambit-Chess/index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#12141a",
