@@ -3,7 +3,7 @@
   "short_name": "Gambit",
   "id": "./play.html",
   "start_url": "./play.html",
-  "scope": "./",
+  "scope": "./play.html",
   "display": "standalone",
   "background_color": "#12141a",
   "theme_color": "#12141a",
